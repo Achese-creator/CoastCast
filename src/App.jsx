@@ -15,6 +15,7 @@ function App() {
   const [editingId, setEditingId] = useState(null)
   const [videos, setVideos] = useState([])
   const [showAllVideos, setShowAllVideos] = useState(false)
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
   async function fetchWeather() {
     try {
@@ -24,7 +25,7 @@ function App() {
       // If we're editing an existing record, send a PUT instead
       if (editingId) {
         const updateResponse = await fetch(
-          `http://localhost:3000/weather/${editingId}`,
+          `${API_URL}/weather/${editingId}`,
           {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -55,7 +56,7 @@ function App() {
       }
 
       // Otherwise, do a normal weather search (CREATE)
-      const url = `http://localhost:3000/weather/current?location=${encodeURIComponent(
+      const url = `${API_URL}/weather/current?location=${encodeURIComponent(
         city
       )}&start_date=${startDate}&end_date=${endDate}`;
 
@@ -120,7 +121,7 @@ function App() {
   }
   async function loadHistory() {
     try {
-      const response = await fetch("http://localhost:3000/weather/history");
+      const response = await fetch(`${API_URL}/weather/history`);
       const data = await response.json();
 
       setHistory(data);
@@ -141,7 +142,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/weather/${id}`,
+        `${API_URL}/weather/${id}`,
         {
           method: "DELETE",
         }
@@ -346,7 +347,7 @@ function App() {
 
         <div className="export-buttons">
           <a
-            href="http://localhost:3000/weather/export"
+            href={`${API_URL}/weather/export`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -354,7 +355,7 @@ function App() {
           </a>
 
           <a
-            href="http://localhost:3000/weather/export/pdf"
+            href={`${API_URL}/weather/export/pdf`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -362,7 +363,7 @@ function App() {
           </a>
 
           <a
-            href="http://localhost:3000/weather/export/json"
+            href={`${API_URL}/weather/export/json`}
             target="_blank"
             rel="noopener noreferrer"
           >
