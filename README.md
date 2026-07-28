@@ -2,6 +2,14 @@
 
 > A modern travel weather assistant that helps users plan trips by providing real-time weather, 5-day forecasts, local cuisine suggestions, Google Maps integration, and downloadable weather reports.
 
+## 🔗 Live Demo
+
+**👉 [View Live App](https://coast-cast.vercel.app)**
+
+**Backend API:** [https://coastcast-backend.onrender.com](https://coastcast-backend.onrender.com)
+
+> ⚠️ **Note:** The backend is hosted on Render's free tier and sleeps after 15 minutes of inactivity. The first request may take 30–60 seconds to wake the server. Subsequent requests are instant.
+
 ---
 
 ![React](https://img.shields.io/badge/React-19-blue)
@@ -11,6 +19,8 @@
 ![SQLite](https://img.shields.io/badge/Database-SQLite-blue)
 
 ![License](https://img.shields.io/badge/License-MIT-orange)
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://coast-cast.vercel.app)
 
 ## Overview
 
